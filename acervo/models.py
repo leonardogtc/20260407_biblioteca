@@ -18,7 +18,7 @@ class Livro(models.Model):
 
 
 class Exemplar(models.Model):
-    livro = models.ForeignKeY(Livro, on_delete=models.CASCADE)
+    livro = models.ForeignKey(Livro, on_delete=models.CASCADE)
     identificador_unico = models.CharField(max_length=50, unique=True)
     preco_locacao = models.DecimalField(max_digits=6, decimal_places=2)
 
