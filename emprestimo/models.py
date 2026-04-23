@@ -19,8 +19,8 @@ class Locacao(models.Model):
     ESTADO_CONSERVACAO = (
         ('perfeito', 'Perfeito'),
         ('danificado', 'Danificado'),
-        ('rasurado', 'Rasurado')
-    ),
+        ('rasurado', 'Rasurado'),
+    )
     estado_na_entrega = models.CharField(
         max_length=20, choices=ESTADO_CONSERVACAO, default='perfeito')
 
