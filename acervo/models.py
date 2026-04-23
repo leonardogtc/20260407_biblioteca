@@ -1,3 +1,26 @@
 from django.db import models
 
-# Create your models here.
+
+class Autor(models.Model):
+    nome = models.CharField(max_length=100)
+
+    def __str__(self):
+        return self.nome
+
+
+class Livro(models.Model):
+    titulo = models.CharField(max_length=200)
+    autores = models.ManyToManyField(Autor)
+    isbn = models.CharField(max_length=20, unique=True)
+
+    def __str__(self):
+        return self.titulo
+
+
+class Exemplar(models.Model):
+    livro = models.ForeignKeY(Livro, on_delete=models.CASCADE)
+    identificador_unico = models.CharField(max_length=50, unique=True)
+    preco_locacao = models.DecimalField(max_digits=6, decimal_places=2)
+
+    def __str__(self):
+        return f"{self.livro.titulo} - {self.identificador_unico}"
