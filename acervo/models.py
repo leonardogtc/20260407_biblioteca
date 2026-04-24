@@ -4,6 +4,9 @@ from django.db import models
 class Autor(models.Model):
     nome = models.CharField(max_length=100)
 
+    class Meta:
+        verbose_name_plural = "Autores"
+
     def __str__(self):
         return self.nome
 
@@ -21,6 +24,9 @@ class Exemplar(models.Model):
     livro = models.ForeignKey(Livro, on_delete=models.CASCADE)
     identificador_unico = models.CharField(max_length=50, unique=True)
     preco_locacao = models.DecimalField(max_digits=6, decimal_places=2)
+
+    class Meta:
+        verbose_name_plural = "Exemplares"
 
     def __str__(self):
         return f"{self.livro.titulo} - {self.identificador_unico}"
